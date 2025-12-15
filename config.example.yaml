@@ -1,0 +1,82 @@
+# Repo Safety Scanner Configuration
+# Copy this to config.yaml and customize for your organization
+
+# Company-specific patterns to detect
+company_patterns:
+  - name: company_tenant_id
+    regex: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+    severity: high
+    description: 'Company Azure tenant ID'
+  - name: company_subscription_id
+    regex: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+    severity: high
+    description: 'Company Azure subscription ID'
+  - name: company_apim_endpoint
+    regex: 'your-apim\.azure-api\.net'
+    severity: medium
+    description: 'Company APIM endpoint'
+  - name: company_email_domain
+    regex: '@your-company\.com'
+    severity: low
+    description: 'Company email domain'
+  - name: windows_user_path
+    regex: 'C:\Users\YourUsername'
+    severity: medium
+    description: 'Windows user profile path'
+
+# Paths to ignore during scanning
+ignore_paths:
+  - .git
+  - node_modules
+  - __pycache__
+  - .venv
+  - venv
+  - vendor
+  - .terraform
+  - dist
+  - build
+  - .next
+  - coverage
+
+# Files to skip
+ignore_files:
+  - package-lock.json
+  - yarn.lock
+  - Gemfile.lock
+  - poetry.lock
+  - pnpm-lock.yaml
+
+# Extensions to skip (binary/media)
+ignore_extensions:
+  - .png
+  - .jpg
+  - .jpeg
+  - .gif
+  - .ico
+  - .svg
+  - .webp
+  - .woff
+  - .woff2
+  - .ttf
+  - .eot
+  - .pdf
+  - .zip
+  - .tar
+  - .gz
+  - .exe
+  - .dll
+  - .so
+  - .dylib
+
+# PII detection settings
+pii_entities:
+  - EMAIL_ADDRESS
+  - PHONE_NUMBER
+  - CREDIT_CARD
+  - US_SSN
+  - US_PASSPORT
+  - US_DRIVER_LICENSE
+  - IBAN_CODE
+  - CRYPTO
+
+pii_confidence_threshold: 0.75

@@ -1,0 +1,29 @@
+# Config with company-specific patterns
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Scan temp files
+scan-temp/
+*.json
+!config.example.yaml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Session state
+SESSION_STATE.md
+
+# Apply fixes script (one-time use)
+apply_fixes.py
+PATTERNS-FOR-REVIEW.md

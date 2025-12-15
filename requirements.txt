@@ -1,0 +1,16 @@
+# Repo Safety Scanner v2 - Python Dependencies
+
+# Core dependencies
+pyyaml>=6.0
+
+# PII Detection (Presidio)
+presidio-analyzer>=2.2.0
+spacy>=3.5.0
+
+# LLM Analysis (optional - for Claude/GPT integration)
+httpx>=0.24.0
+
+# Note: The following are installed separately:
+# - TruffleHog: See install.sh or https://github.com/trufflesecurity/trufflehog
+# - Gitleaks: See install.sh or https://github.com/gitleaks/gitleaks
+# - spaCy model: python -m spacy download en_core_web_lg
